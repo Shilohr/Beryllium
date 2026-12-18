@@ -18,7 +18,7 @@
 | 1.16.2–1.16.5 | 8 | Biome zoom and four-bit uniform packing |
 
 Climate includes keys, order, bounds and layout reuse. Some older
-[NeoForge builds](compatibility.md#neoforge) skip layout reuse or tracking
+[NeoForge builds](compatibility.md#neoforge-limits) skip layout reuse or tracking
 depending on their MixinExtras and Mixin versions.
 
 26.4 stores noise biomes and full-resolution biomes separately. Only the
@@ -28,7 +28,7 @@ The 26.3 interpolation and heightmap hooks require its particular fill order.
 All ranges include the intermediate stable releases. The Java column gives
 the game runtime; building any JAR from source requires JDK 25.
 Fabric and Quilt target every row. NeoForge starts at 1.20.1. The
-[loader tables](../README.md#supported-mod-loaders) list the required versions.
+[loader tables](compatibility.md) list the required versions and JAR downloads.
 
 All available options default to `auto`. To isolate a problem, add one JVM argument
 in the launcher's Java settings and restart. For example, to turn off the
@@ -41,7 +41,7 @@ java -Dberyllium.mixedPacking=off -jar fabric-server-launch.jar nogui
 
 Remove the argument to restore automatic selection. Names and values are
 case-sensitive. Feature switches accept `auto` and `off`. An unknown feature
-value logs a warning and acts like `off`. The [compatibility mode](#optional-mods)
+value logs a warning and acts like `off`. The [compatibility mode](#compatibility-mode)
 has its own two values, `auto` and `strict`.
 
 ## Reading the startup log
@@ -65,23 +65,16 @@ use Minecraft's normal code when their inputs do not match.
 - **Compatibility fallback** on the local packing line means that Beryllium
   deferred to the installed serializer. In strict mode, a separate fallback
   line identifies the mod or combination that failed the startup checks.
-- **Deferred to Lithium settings** covers both types of palette packing.
-  If Lithium's serializer is off, Minecraft handles serialization.
 - **Beryllium for local palettes** means the [mixed packing path](#palette-packing)
-  is available inside Lithium's serializer.
-- **Vanadium** identifies the work left to its generator or shutdown fix.
+  is available inside the active serializer.
 
 ## Startup options
 
-### Optional mods
+### Compatibility mode
 
 **`-Dberyllium.compatibility=auto` (default)** selects each feature for the
-game version, side and owner of the work. A new mod, a changed dependency
-or another mod editing the same class does not disable unrelated features.
-For example, Lithium can cache `getSeaLevel` while Beryllium optimizes
-`doFill`, `getBaseColumn` and `getBaseHeight` in `NoiseBasedChunkGenerator`.
-The [compatibility tables](compatibility.md) list optional mod versions. You
-don't need to install every mod in a row.
+game version, client or server, and installed mods. Two mods can optimize
+different methods of the same Minecraft class.
 
 **`-Dberyllium.compatibility=strict`** restores the previous startup checks
 for troubleshooting. Strict mode checks transformer versions and complete
@@ -98,44 +91,12 @@ Beryllium only supplies compact palette indices if the matching storage
 constructor is present. If another mod replaces that constructor, Beryllium
 leaves the indices alone. Biome enumeration in the same class can still run.
 
-### Vanadium world generation
-
-Install Beryllium and Vanadium as separate JARs. On **Fabric 26.3** with
-default settings, expect **11/14** world generation and **4/4** chunk
-processing options. Vanadium manages biome resolver lifetimes, structure
-placement across seams, terrain queries and shutdown. Beryllium therefore
-skips `biomeBuffers`, `structureQueries`, `terrainBatches` and its shutdown
-fix. Tracking, client skylight, [packing](#palette-packing) and
-[orbital sample reuse](#vanadium-orbital-samples) remain independent.
-
-The **strict** Fabric 26.3 profile uses Vanadium `0.5.5+orbital.4`, Fabric
-Loader `0.20.1`, MixinExtras `0.5.5` and Fabric API `0.165.0+26.3`. Clients
-can add Sodium `0.9.3-beta.1+mc26.3` with or without Iris `1.11.7+mc26.3`.
-This profile selects **11/14** and **3/4**, skipping `trackingDifference`,
-`mixedPacking` and `clientSkyLight` as well.
-
 ### Palette packing
 
 The default `-Dberyllium.packing=auto` enables the packing hook and any
-accessor it requires. With Lithium installed, its settings determine whether
-its serializer runs. Turning off Lithium's `mixin.chunk.serialization` leaves
-Minecraft's serializer in place.
-
-In `auto`, Beryllium matches the [Lithium serializer](compatibility.md#sodium-and-lithium)
-to the game, loader and side. The mixed local palette hook depends on the
-serializer's lock and local variables. If another mod replaces `pack`,
-Beryllium skips that hook. Chunky, FerriteCore and Sodium are optional.
-
-| Minecraft | Lithium | Dedicated server | Single-player |
-| --- | --- | --- | --- |
-| 26.3 | 0.26.6 | Fabric, Quilt, NeoForge | Fabric, Quilt, NeoForge |
-| 26.3 | [0.26.2](https://modrinth.com/mod/lithium/version/xS0Q8LSi) | Fabric | — |
-| 26.4 | 0.27.0 | Fabric, NeoForge | NeoForge |
-
-Other versions and sides, including Fabric 26.4 in single-player, defer all
-packing to Lithium. Lithium keeps uniform and global palettes. Beryllium preserves
-Lithium's entry order and packed words. To return all packing to Lithium,
-set `-Dberyllium.mixedPacking=off` and restart.
+accessor it requires. If another mod replaces Minecraft's serializer,
+Beryllium only optimizes mixed local palettes when it recognizes the
+replacement and can preserve its entry order and packed data.
 
 1.16.2–1.17.1 retain the default palette entry and the four-bit block
 array even for empty sections. Beryllium checks the packed words directly
@@ -143,10 +104,10 @@ and writes a fresh array for uniform sections. On 1.18–1.21.8, a zero-bit
 section needs only one index to build the on-disk palette. The game's own
 serializer still chooses the disk width.
 
-Without Lithium, `-Dberyllium.mixedPacking=auto` enables compact translation
-for built-in local palettes on supported versions. Global palettes, custom
-storage and custom strategies use Minecraft's reencoding. Set
-`-Dberyllium.mixedPacking=off` to keep only the uniform optimization.
+`-Dberyllium.mixedPacking=auto` enables compact translation for built-in
+local palettes on supported versions. Beryllium leaves global palettes,
+custom storage and custom strategies to the active serializer. Set
+`-Dberyllium.mixedPacking=off` to disable only mixed packing.
 
 Use `-Dberyllium.packing=off` to disable Beryllium's packing hook and accessor.
 
@@ -214,7 +175,6 @@ executes inline after marking the server stopped cannot corrupt the server
 thread's nesting count. This prevents a race that can hang the final task
 drain on world close. Normal server-thread nesting is preserved.
 
-Beryllium defers to Vanadium's existing fix.
 Use `-Dberyllium.shutdown=off` to disable Beryllium's fix.
 
 ### Biome generation
@@ -226,7 +186,7 @@ Additional fills use ordinary allocation. No biome results are cached.
 
 Reuse is limited to matching Minecraft 26.3 and 26.4 generator, sampler and chunk
 paths. Structure queries, custom heights, blending and retrogen use ordinary
-allocation. [Vanadium](#vanadium-world-generation) manages its own resolvers.
+allocation.
 
 Use `-Dberyllium.biomeBuffers=off` to disable grid reuse.
 
@@ -364,16 +324,10 @@ aquifer bounds and keeps scratch buffers private to the batch. It does not
 request chunks, start workers or redirect ordinary generation. Use
 `-Dberyllium.terrainBatches=off` to disable this capability.
 
-## Vanadium orbital samples
+## Orbital samples
 
-On Fabric 26.3, Vanadium `0.5.5+orbital.4` builds and runs independently.
-To enable sample reuse, install `beryllium-fabric-0.3.0+mc26.3.jar` in
-the single-player instance or on the dedicated server. Players connecting
-to that server only need the matching Vanadium version and its usual
-dependencies. Removing Beryllium restores direct sampling on the next launch.
-
-`RefinementGrid.inherit` reuses existing samples only where two grids share
-the same coordinates. Vanadium manages the source revision, dependencies
-and rendering. The helper never interpolates terrain or requests chunks.
+`RefinementGrid.inherit` reuses terrain samples where parent and neighboring
+grids share exact coordinates with a finer grid. The helper never interpolates
+terrain or requests chunks.
 
 See [NOTICE](../NOTICE) for the extracted code's provenance.
