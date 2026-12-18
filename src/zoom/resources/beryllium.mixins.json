@@ -1,0 +1,14 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "dev.beryllium.mixin",
+	"plugin": "dev.beryllium.compat.BerylliumMixinPlugin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+		"BiomeZoomMixin",
+		"PalettedContainerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

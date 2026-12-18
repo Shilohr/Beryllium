@@ -1,0 +1,13 @@
+.gradle/
+build/
+run/
+out/
+*.class
+.idea/
+*.iml
+.vscode/
+/Beryllium.jpg
+src/test/
+src/*/test/
+.local-verification/
+.github/check-jar.py

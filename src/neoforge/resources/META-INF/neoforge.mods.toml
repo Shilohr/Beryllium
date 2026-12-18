@@ -1,0 +1,30 @@
+modLoader="javafml"
+loaderVersion="[${language},)"
+license="MIT"
+issueTrackerURL="https://github.com/Shilohr/Beryllium/issues"
+
+[[mods]]
+modId="beryllium"
+version="${version}"
+displayName="Beryllium"
+displayURL="https://github.com/Shilohr/Beryllium"
+authors="Beryllium contributors"
+logoFile="assets/beryllium/icon.png"
+description="Reduces repeated work during world generation and chunk processing while preserving Minecraft's terrain rules and save format."
+displayTest="IGNORE_ALL_VERSION"
+
+${registration}
+
+[[dependencies.beryllium]]
+modId="${platform}"
+${requirement}
+versionRange="[${loader},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.beryllium]]
+modId="minecraft"
+${requirement}
+versionRange="[${minecraft}]"
+ordering="NONE"
+side="BOTH"

@@ -1,0 +1,12 @@
+{
+	"pack": {
+		"description": "Beryllium",
+		"pack_format": 22,
+		"neoforge": {
+			"versions": {
+				"client_resources": 22,
+				"server_data": 26
+			}
+		}
+	}
+}

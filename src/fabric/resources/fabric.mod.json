@@ -1,0 +1,22 @@
+{
+	"schemaVersion": 1,
+	"id": "beryllium",
+	"version": "${version}",
+	"name": "Beryllium",
+	"description": "Reduces repeated work during world generation and chunk processing while preserving Minecraft's terrain rules and save format.",
+	"authors": ["Beryllium contributors"],
+	"icon": "assets/beryllium/icon.png",
+	"contact": {
+		"homepage": "https://github.com/Shilohr/Beryllium",
+		"sources": "https://github.com/Shilohr/Beryllium",
+		"issues": "https://github.com/Shilohr/Beryllium/issues"
+	},
+	"license": "MIT",
+	"environment": "*",
+	"mixins": ["beryllium.mixins.json"],
+	"depends": {
+		"fabricloader": ">=${loader}",
+		"minecraft": "${minecraft}",
+		"java": ">=${java}"
+	}
+}

@@ -1,0 +1,46 @@
+{
+	"required": true,
+	"minVersion": "0.8.5",
+	"package": "dev.beryllium.mixin",
+	"plugin": "dev.beryllium.compat.BerylliumMixinPlugin",
+	"compatibilityLevel": "JAVA_${java}",
+	"mixins": [
+		"AquiferRankingMixin",
+		"BiomeBufferMixin",
+		"BiomeEnumerationMixin",
+		"BiomeFiddleMixin",
+		"BiomeFillMixin",
+		"BiomeSearchMixin",
+		"ChunkHeightAccessor",
+		"ClimateBoundsMixin",
+		"ClimateLayoutMixin",
+		"ClimateNodeAccessor",
+		"ClimateOrderMixin",
+		"ClimateParameterListMixin",
+		"ClimateTreeMixin",
+		"FillHeightmapsMixin",
+		"GenerationClaimMixin",
+		"LithiumPackingMixin",
+		"MaterialSequenceMixin",
+		"MixedPaletteMixin",
+		"NoiseCellMixin",
+		"PalettedContainerMixin",
+		"PerlinBandsMixin",
+		"ShutdownTaskMixin",
+		"SmearedPerlinBandsMixin",
+		"SplineBufferMixin",
+		"SplinePointMixin",
+		"SplineSamplerMixin",
+		"StrategyAccessor",
+		"StructureQueryMixin",
+		"StructureSetMixin",
+		"TerrainSamplerMixin",
+		"TrackingDifferenceMixin"
+	],
+	"client": [
+		"ClientSkyLightMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

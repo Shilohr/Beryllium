@@ -1,0 +1,30 @@
+// Only Minecraft 1.20.1 NeoForge uses Mojang class names with SRG members.
+configurations {
+	extras
+	mcp
+	remapper
+}
+dependencies {
+	extras 'io.github.llamalad7:mixinextras-forge:0.5.5@jar'
+	mcp 'de.oceanlabs.mcp:mcp_config:1.20.1-20230612.114412@zip'
+	remapper 'net.fabricmc:tiny-remapper:0.15.0'
+	remapper 'net.fabricmc:mapping-io:0.8.0'
+}
+
+def tool = file('gradle/LegacyRemap.java')
+def mappings = providers.provider { loom.mappingsFile }
+def output = layout.buildDirectory.dir('srg')
+def compile = tasks.named('compileJava', JavaCompile)
+tasks.register('srgClasses', JavaExec) {
+	classpath = configurations.remapper
+	mainClass = tool.absolutePath
+	inputs.files tool, mappings, configurations.mcp, compile.map { it.destinationDirectory }, compile.map { it.classpath }
+	outputs.dir output
+	dependsOn compile
+	doFirst {
+		// TinyRemapper does not remove obsolete classes on incremental builds.
+		delete output
+		args mappings.get(), configurations.mcp.singleFile, compile.get().destinationDirectory.get(), output.get()
+		args compile.get().classpath.files
+	}
+}

@@ -1,0 +1,177 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}" apply false
+}
+
+// Each invocation resolves exactly one game. Share sources, never game classpaths.
+def minecraftVersion = providers.gradleProperty('minecraft_version').get()
+def targets = new groovy.json.JsonSlurper().parse(file('gradle/targets.json'))
+def target = targets.find { minecraftVersion in it.games }
+if (!target) {
+	throw new GradleException("No Beryllium port for ${minecraftVersion}. Choose one of: ${targets.games.flatten()}")
+}
+def javaRelease = target.java
+def remapped = 'remapped' in target.layers
+def distribution = providers.gradleProperty('loader').getOrElse('fabric')
+def neo = distribution == 'neoforge'
+def legacy = neo && minecraftVersion == '1.20.1'
+def forge = neo ? new groovy.json.JsonSlurper().parse(file('gradle/neoforge.json'))[minecraftVersion] : null
+if (!(distribution in ['fabric', 'quilt', 'neoforge']) || (neo && !forge)) {
+	throw new GradleException("No ${distribution} target for Minecraft ${minecraftVersion}")
+}
+def loaderVersion = neo ? forge.version : distribution == 'quilt' ? quilt_version : loader_version
+apply plugin: remapped ? 'net.fabricmc.fabric-loom-remap' : 'net.fabricmc.fabric-loom'
+version = "${version}+mc${minecraftVersion}"
+base.archivesName = "beryllium-${distribution}"
+layout.buildDirectory = layout.projectDirectory.dir("build/${minecraftVersion}/${distribution}")
+
+def layers = target.layers + [legacy ? 'neoLegacy' : distribution]
+if (!neo) layers += 'knot'
+if ('climate' in layers) layers += forge?.earlyExtras ? 'earlyExtras' : 'cancellable'
+if (legacy) sourceSets.main.resources.srcDir 'src/neoforge/resources'
+// Through 1.20.3, a missing mod pack descriptor opens FML's warning screen
+// before the client can join a server. Later NeoForge supplies a default.
+if (neo && (legacy || forge.fml.startsWith('1.'))) {
+	sourceSets.main.resources.srcDir "src/neoforge/packs/${minecraftVersion}"
+}
+layers.each { layer ->
+	sourceSets.main.java.srcDir "src/${layer}/java"
+	sourceSets.main.resources.srcDir "src/${layer}/resources"
+}
+
+// The pre-26 ports use only common classes, including on clients. The older
+// games also predate Loom's split source set support.
+if (!remapped) {
+	loom {
+		splitEnvironmentSourceSets()
+		mods {
+			beryllium {
+				sourceSet sourceSets.main
+				sourceSet sourceSets.client
+			}
+		}
+	}
+} else if (javaRelease >= 17) {
+	loom.splitEnvironmentSourceSets()
+	sourceSets.client.java.setSrcDirs([])
+}
+
+repositories {
+	if (distribution == 'quilt') maven {
+		url = 'https://maven.quiltmc.org/repository/release/'
+		content { includeGroup 'org.quiltmc' }
+	}
+	if (neo) maven {
+		url = 'https://maven.neoforged.net/releases/'
+		content {
+			includeGroupByRegex 'net\\.neoforged(\\..*)?'
+			includeGroup 'net.minecraftforge'
+			includeGroup 'de.oceanlabs.mcp'
+		}
+	}
+}
+
+dependencies {
+	minecraft "com.mojang:minecraft:${minecraftVersion}"
+	if (remapped) mappings loom.officialMojangMappings()
+	if (distribution == 'fabric') {
+		add(remapped ? 'modImplementation' : 'implementation', "net.fabricmc:fabric-loader:${loaderVersion}")
+	} else {
+		// Compile against the injection APIs only. The target loader supplies them at runtime.
+		def mixinApi = 'net.fabricmc:sponge-mixin:0.17.5+mixin.0.8.7'
+		compileOnly mixinApi
+		compileOnly 'io.github.llamalad7:mixinextras-common:0.5.5'
+		if (distribution == 'quilt') {
+			compileOnly("org.quiltmc:quilt-loader:${loaderVersion}") { transitive = false }
+		} else {
+			compileOnly("net.neoforged.fancymodloader:loader:${forge.fml}") { transitive = false }
+			compileOnly('org.apache.maven:maven-artifact:3.8.5') { transitive = false }
+			if (legacy || forge.fml.startsWith('1.')) {
+				compileOnly("net.neoforged.fancymodloader:language-java:${forge.fml}") { transitive = false }
+				compileOnly(legacy ? 'net.minecraftforge:forgespi:7.0.1' : 'net.neoforged:neoforgespi:8.0.0') { transitive = false }
+			}
+			if (forge.fml.startsWith('2.')) {
+				compileOnly("net.neoforged.fancymodloader:spi:${forge.fml}") { transitive = false }
+			}
+			compileOnly(legacy ? 'net.minecraftforge:mergetool:1.1.5:api@jar' : 'net.neoforged:mergetool:2.0.0:api@jar')
+		}
+	}
+}
+
+if (distribution != 'fabric' && !remapped) {
+	configurations.clientCompileOnly.extendsFrom(configurations.compileOnly)
+}
+
+def platformId = legacy ? 'forge' : distribution == 'fabric' ? 'fabricloader' : neo ? 'neoforge' : 'quilt_loader'
+def checked = [(platformId): loaderVersion]
+if (!neo) checked.mixinextras = '0.5.5'
+def optional = new groovy.json.JsonSlurper().parse(file('gradle/compatibility.json'))[minecraftVersion]
+def profiles = optional?.get(distribution) ?: [:]
+profiles.each { key, items ->
+	if (!(key in ['client', 'clientPacking', 'server', 'C', 'P', 'E', 'F', 'I', 'S', 'L', 'N']) || !(items instanceof List) || !items) {
+		throw new GradleException("Invalid optional profile ${key} for ${minecraftVersion}/${distribution}")
+	}
+	checked[key] = items.join(',')
+}
+// Select the supported serializers for each side. The full combinations
+// and dependency pins remain available to the opt-in strict policy.
+def compatibility = checked.collect { id, v -> "checked.${id}=${v}" }
+[server: 'server', client: 'clientPacking'].each { side, key ->
+	def serializers = (profiles[key] ?: []).collect { it[-1] }.unique().findAll { it in ['L', 'N'] }
+	if (serializers) {
+		def versions = serializers.collect { profiles[it].first().split(':', 2)[1] }
+		compatibility << "packing.${side}=${versions.join(',')}"
+	}
+}
+processResources {
+	def metadata = [version: project.version.toString(), minecraft: minecraftVersion,
+		loader: loaderVersion, java: javaRelease, distribution: distribution, platform: platformId,
+		checked: compatibility.join('\n'),
+		language: legacy ? '47' : javaRelease == 17 ? '1' : '3',
+		requirement: legacy || forge?.fml?.startsWith('1.') ? 'mandatory=true' : 'type="required"',
+		registration: legacy ? '' : '[[mixins]]\nconfig="beryllium.mixins.json"']
+	inputs.properties metadata
+	filesMatching(['fabric.mod.json', 'quilt.mod.json', 'META-INF/neoforge.mods.toml', 'beryllium.properties', 'beryllium.mixins.json']) {
+		expand metadata
+	}
+	if (neo && javaRelease == 17) rename 'neoforge.mods.toml', 'mods.toml'
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = javaRelease
+}
+
+java {
+	withSourcesJar()
+	sourceCompatibility = JavaVersion.toVersion(javaRelease)
+	targetCompatibility = JavaVersion.toVersion(javaRelease)
+}
+
+tasks.withType(Jar).configureEach {
+	from('LICENSE', 'NOTICE')
+}
+
+// FML runs Mojang names from 1.20.2 onward. Never put an intermediary JAR
+// or a Fabric manifest on the FML class path.
+if (neo) {
+	['jar', 'sourcesJar', 'remapJar', 'remapSourcesJar'].each { name ->
+		tasks.matching { it.name == name }.configureEach { enabled = false }
+	}
+	if (legacy) apply from: 'gradle/legacy.gradle'
+	def binary = tasks.register('neoJar', Jar) {
+		if (legacy) {
+			from tasks.named('srgClasses')
+			from tasks.named('processResources')
+			from(configurations.extras) { into 'META-INF/jarjar' }
+			manifest.attributes('MixinConfigs': 'beryllium.mixins.json')
+		} else {
+			from sourceSets.main.output
+			if (!remapped) from sourceSets.client.output
+		}
+	}
+	def sources = tasks.register('neoSourcesJar', Jar) {
+		archiveClassifier = 'sources'
+		from sourceSets.main.allSource
+		if (!remapped) from sourceSets.client.allSource
+	}
+	assemble.dependsOn binary, sources
+}

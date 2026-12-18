@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <title>Beryllium</title>
+  <defs>
+    <linearGradient id="sky" x2=".4" y2="1">
+      <stop stop-color="#232b57"/>
+      <stop offset=".6" stop-color="#121833"/>
+      <stop offset="1" stop-color="#252053"/>
+    </linearGradient>
+    <linearGradient id="mint" x2="0" y2="1">
+      <stop stop-color="#a0ffda"/>
+      <stop offset="1" stop-color="#48e1ba"/>
+    </linearGradient>
+    <clipPath id="tile"><rect width="512" height="512" rx="88"/></clipPath>
+    <path id="b" fill-rule="evenodd" d="M56 132H212V148H232V168H248V228H232V240H216V256H236V272H252V328H236V348H216V364H56Z
+      M108 176V224H184V212H196V188H184V176Z M108 268V320H188V308H200V280H188V268Z"/>
+    <path id="e" fill-rule="evenodd" d="M316 184H420V200H440V220H456V292H328V312H340V324H444V348H424V364H316V348H296V328H280V220H296V200H316Z
+      M328 236V256H408V236H396V224H340V236Z"/>
+  </defs>
+  <g clip-path="url(#tile)">
+    <path fill="url(#sky)" d="M0 0H512V512H0Z"/>
+    <path fill="#aab9fc" d="M56 52H72V84H94V60H110V84H120V100H110V116H94V100H56Z"/>
+    <path fill="#778ac6" d="M168 64H176V72H168Z M292 112H302V122H292Z M354 50H360V56H354Z"/>
+    <path fill="#c4d9ff" d="M326 80H334V92H346V100H334V112H326V100H314V92H326Z"/>
+    <path fill="#8bf9cf" d="M418 44L456 66L418 88L380 66Z"/>
+    <path fill="#988aff" d="M380 66L418 88V132L380 110Z"/>
+    <path fill="#514fab" d="M418 88L456 66V110L418 132Z"/>
+    <g fill="#080d24" transform="translate(0 10)"><use href="#b"/><use href="#e"/></g>
+    <use href="#b" fill="#f4f6ff"/>
+    <use href="#e" fill="url(#mint)"/>
+    <path fill="#6657b5" d="M0 368H48V388H92V408H172V392H236V412H280V432H328V408H380V388H464V356H512V512H0Z"/>
+    <path fill="#383879" d="M0 392H48V412H116V452H246V436H316V456H368V426H440V404H512V512H0Z"/>
+    <path fill="#288c97" d="M0 420H72V436H136V456H232V436H312V416H376V432H424V412H472V392H512V512H0Z"/>
+    <path fill="#62efc4" d="M0 420H72V436H136V456H232V436H312V416H376V432H424V412H472V392H512V406H472V426H424V446H376V430H312V450H232V470H136V450H72V434H0Z"/>
+    <path fill="#194365" d="M0 452H48V466H100V492H208V502H256V476H338V460H384V480H446V454H512V512H0Z"/>
+    <path fill="#5897ac" d="M56 478H72V494H56Z M290 458H302V470H290Z M398 456H416V474H398Z"/>
+  </g>
+</svg>

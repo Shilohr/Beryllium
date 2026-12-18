@@ -1,0 +1,30 @@
+The Beryllium code and icon are distributed under the MIT license
+(see LICENSE). The following third-party credits and licenses apply.
+
+Cubism and Vanadium
+Copyright (c) 2026 Coolpick. MIT license (see LICENSE).
+
+The uniform-palette packing optimization was extracted from Shiloh Robinson's
+fork of Coolpick's Cubism, now named Vanadium.
+Original project: https://github.com/CoolpickB/Cubism
+
+The shutdown task accounting fix was adapted from Vanadium.
+https://github.com/Shilohr/Vanadium
+
+NeoForge for Minecraft 1.20.1 only
+
+The 1.20.1 NeoForge mod JAR bundles MixinExtras Forge 0.5.5 by LlamaLad7,
+unmodified.
+Its MIT license is in LICENSE_MixinExtras inside the bundled JAR.
+https://github.com/LlamaLad7/MixinExtras/tree/0.5.5
+
+MixinExtras includes relocated portions of these libraries. Their licenses
+and notices are in META-INF/licenses/ in the 1.20.1 NeoForge JARs:
+
+  ANTLR 4 runtime 4.13.1 (BSD-3-Clause): antlr4-runtime.txt
+  java-semver 0.10.2 (MIT): java-semver.txt
+  Google Gson 2.11.0 (Apache-2.0): Apache-2.0.txt
+  Apache Commons Lang 3.3.2 (Apache-2.0): Apache-2.0.txt, commons-lang3-NOTICE.txt
+
+Beryllium is not an official Minecraft product. Not approved by or
+associated with Mojang or Microsoft.

@@ -1,0 +1,872 @@
+{
+	"26.4": {
+		"fabric": {
+			"C": ["chunky:1.5.120", "fabric-api:0.169.4+26.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.169.4+26.4"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.18.0+26.4"],
+			"S": ["sodium:0.9.4+mc26.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"N": ["lithium:0.27.0+mc26.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI", "EFIS", "EFIN", "EFISN", "CEFIS", "CEFIN", "CEFISN"],
+			"server": ["F", "C", "CF", "CFN"]
+		},
+		"quilt": {
+			"F": ["ferritecore:9.0.0"],
+			"client": ["F"],
+			"server": ["F"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.120", "neoforge:26.4.0.34-beta"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.18.0+26.4"],
+			"S": ["sodium:0.9.4+mc26.4", "neoforge:26.4.0.34-beta"],
+			"N": ["lithium:0.27.0", "neoforge:26.4.0.34-beta"],
+			"clientPacking": ["EFIN", "EFISN", "CEFIN", "CEFISN"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI", "EFIS", "EFIN", "EFISN", "CEFIS", "CEFIN", "CEFISN"],
+			"server": ["F", "C", "CF", "CFN"]
+		}
+	},
+	"26.3": {
+		"fabric": {
+			"C": ["chunky:1.5.116", "fabric-api:0.169.4+26.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"P": ["chunky:1.5.66", "fabric-api:0.165.0+26.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.169.4+26.3"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.17.2+26.3"],
+			"S": ["sodium:0.9.4+mc26.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"L": ["lithium:0.26.2+mc26.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"N": ["lithium:0.26.6+mc26.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"clientPacking": ["EFIN", "EFISN", "CEFIN", "CEFISN"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI", "EFIS", "EFIN", "EFISN", "CEFIS", "CEFIN", "CEFISN"],
+			"server": ["F", "L", "C", "CF", "CL", "CFL", "P", "PF", "PL", "PFL", "CFN"]
+		},
+		"quilt": {
+			"C": ["chunky:1.5.116", "fabric-api:0.169.4+26.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.169.4+26.3"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.17.2+26.3"],
+			"S": ["sodium:0.9.4+mc26.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"N": ["lithium:0.26.6+mc26.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"clientPacking": ["EFIN", "EFISN", "CEFIN", "CEFISN"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI", "EFIS", "EFIN", "EFISN", "CEFIS", "CEFIN", "CEFISN"],
+			"server": ["F", "C", "CF", "CFN"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.116", "neoforge:26.3.0.119"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.17.2+26.3"],
+			"S": ["sodium:0.9.4+mc26.3", "neoforge:26.3.0.119"],
+			"N": ["lithium:0.26.6", "neoforge:26.3.0.119"],
+			"clientPacking": ["EFIN", "EFISN", "CEFIN", "CEFISN"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI", "EFIS", "EFIN", "EFISN", "CEFIS", "CEFIN", "CEFISN"],
+			"server": ["F", "C", "CF", "CFN"]
+		}
+	},
+	"26.2": {
+		"fabric": {
+			"C": ["chunky:1.5.116", "fabric-api:0.161.2+26.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.161.2+26.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.16.6+26.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.5.116", "fabric-api:0.161.2+26.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.161.2+26.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.16.6+26.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.116", "neoforge:26.2.0.95"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.16.6+26.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"26.1.2": {
+		"fabric": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.116", "neoforge:26.1.2.130"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"26.1.1": {
+		"fabric": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.116", "neoforge:26.1.1.15-beta"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["F", "I", "FI", "C", "CF", "CI", "CFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"26.1": {
+		"fabric": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.5.116", "fabric-api:0.155.5+26.1.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.155.5+26.1.2"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.5.116", "neoforge:26.1.0.19-beta"],
+			"F": ["ferritecore:9.0.0"],
+			"I": ["immediatelyfast:1.15.4+26.1"],
+			"client": ["F", "I", "FI", "C", "CF", "CI", "CFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.11": {
+		"fabric": {
+			"C": ["chunky:1.4.55", "fabric-api:0.141.7+1.21.11", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.141.7+1.21.11"],
+			"F": ["ferritecore:8.2.0"],
+			"I": ["immediatelyfast:1.14.4+1.21.11"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.55", "fabric-api:0.141.7+1.21.11", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.141.7+1.21.11"],
+			"F": ["ferritecore:8.2.0"],
+			"I": ["immediatelyfast:1.14.4+1.21.11"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.54", "neoforge:21.11.48"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:8.2.0"],
+			"I": ["immediatelyfast:1.14.4+1.21.11"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.10": {
+		"fabric": {
+			"C": ["chunky:1.4.52", "fabric-api:0.138.4+1.21.10", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.138.4+1.21.10"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.52", "fabric-api:0.138.4+1.21.10", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.138.4+1.21.10"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.52", "neoforge:21.10.64"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.9": {
+		"fabric": {
+			"C": ["chunky:1.4.52", "fabric-api:0.134.1+1.21.9", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.9.3", "transition:1.0.8", "trender:1.0.8", "fabric-api:0.134.1+1.21.9"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.52", "fabric-api:0.134.1+1.21.9", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.9.3", "transition:1.0.8", "trender:1.0.8", "fabric-api:0.134.1+1.21.9"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.52", "neoforge:21.9.16-beta"],
+			"E": ["entityculling:1.9.3", "transition:1.0.8", "trender:1.0.8"],
+			"F": ["ferritecore:8.1.0"],
+			"I": ["immediatelyfast:1.13.7+1.21.10"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.8": {
+		"fabric": {
+			"C": ["chunky:1.4.40", "fabric-api:0.136.1+1.21.8", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.136.1+1.21.8"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.12.6+1.21.8"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.40", "fabric-api:0.136.1+1.21.8", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.136.1+1.21.8"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.12.6+1.21.8"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.40", "neoforge:21.8.57"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.12.6+1.21.8"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.7": {
+		"fabric": {
+			"C": ["chunky:1.4.40", "fabric-api:0.129.0+1.21.7", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.129.0+1.21.7"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.11.2+1.21.7"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.40", "fabric-api:0.129.0+1.21.7", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.129.0+1.21.7"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.11.2+1.21.7"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.40", "neoforge:21.7.25-beta"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.11.2+1.21.7"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.6": {
+		"fabric": {
+			"C": ["chunky:1.4.40", "fabric-api:0.128.2+1.21.6", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.128.2+1.21.6"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.10.3+1.21.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.40", "fabric-api:0.128.2+1.21.6", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.128.2+1.21.6"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.10.3+1.21.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.40", "neoforge:21.6.20-beta"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.10.3+1.21.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.5": {
+		"fabric": {
+			"C": ["chunky:1.4.36", "fabric-api:0.128.2+1.21.5", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.128.2+1.21.5"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.9.7+1.21.5"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.36", "fabric-api:0.128.2+1.21.5", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.128.2+1.21.5"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.9.7+1.21.5"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.36", "neoforge:21.5.101"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:8.0.4"],
+			"I": ["immediatelyfast:1.9.7+1.21.5"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.4": {
+		"fabric": {
+			"C": ["chunky:1.4.27", "fabric-api:0.119.4+1.21.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.119.4+1.21.4"],
+			"F": ["ferritecore:7.1.3"],
+			"I": ["immediatelyfast:1.8.8+1.21.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.27", "fabric-api:0.119.4+1.21.4", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.119.4+1.21.4"],
+			"F": ["ferritecore:7.1.3"],
+			"I": ["immediatelyfast:1.8.8+1.21.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.27", "neoforge:21.4.161"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:7.1.3"],
+			"I": ["immediatelyfast:1.8.8+1.21.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.3": {
+		"fabric": {
+			"C": ["chunky:1.4.27", "fabric-api:0.114.1+1.21.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.114.1+1.21.3"],
+			"F": ["ferritecore:7.1.0-hotfix"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.27", "fabric-api:0.114.1+1.21.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.114.1+1.21.3"],
+			"F": ["ferritecore:7.1.0-hotfix"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.27", "neoforge:21.3.100"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:7.1.0"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21.2": {
+		"fabric": {
+			"C": ["chunky:1.4.27", "fabric-api:0.106.1+1.21.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.27", "fabric-api:0.106.1+1.21.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.27", "neoforge:21.2.1-beta"],
+			"I": ["immediatelyfast:1.7.2+1.21.3"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		}
+	},
+	"1.21.1": {
+		"fabric": {
+			"C": ["chunky:1.4.23", "fabric-api:0.116.19+1.21.1", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.116.19+1.21.1"],
+			"F": ["ferritecore:7.0.3"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.23", "fabric-api:0.116.19+1.21.1", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.116.19+1.21.1"],
+			"F": ["ferritecore:7.0.3"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.23", "neoforge:21.1.268"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:7.0.3"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.21": {
+		"fabric": {
+			"C": ["chunky:1.4.23", "fabric-api:0.102.0+1.21", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.102.0+1.21"],
+			"F": ["ferritecore:7.0.0"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.23", "fabric-api:0.102.0+1.21", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5", "fabric-api:0.102.0+1.21"],
+			"F": ["ferritecore:7.0.0"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.23", "neoforge:21.0.167"],
+			"E": ["entityculling:1.8.2", "transition:1.0.3", "trender:1.0.5"],
+			"F": ["ferritecore:7.0.0"],
+			"I": ["immediatelyfast:1.6.15+1.21.1"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20.6": {
+		"fabric": {
+			"C": ["chunky:1.4.10", "fabric-api:0.100.8+1.20.6", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.100.8+1.20.6"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.10", "fabric-api:0.100.8+1.20.6", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.100.8+1.20.6"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.10", "neoforge:20.6.144"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20.5": {
+		"fabric": {
+			"C": ["chunky:1.4.10", "fabric-api:0.97.8+1.20.5", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.4", "fabric-api:0.97.8+1.20.5"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.4.10", "fabric-api:0.97.8+1.20.5", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.4", "fabric-api:0.97.8+1.20.5"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.4.10", "neoforge:20.5.21-beta"],
+			"F": ["ferritecore:6.1.1"],
+			"I": ["immediatelyfast:1.3.0+1.20.6"],
+			"client": ["F", "I", "FI", "C", "CF", "CI", "CFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20.4": {
+		"fabric": {
+			"C": ["chunky:1.3.146", "fabric-api:0.97.3+1.20.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.97.3+1.20.4"],
+			"F": ["ferritecore:6.0.3"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.146", "fabric-api:0.97.3+1.20.4", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.97.3+1.20.4"],
+			"F": ["ferritecore:6.0.3"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.3.146", "neoforge:20.4.253"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:6.0.3"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20.3": {
+		"fabric": {
+			"C": ["chunky:1.3.146", "fabric-api:0.91.1+1.20.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.146", "fabric-api:0.91.1+1.20.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.3.146", "neoforge:20.3.8-beta"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["I", "C", "CI"],
+			"server": ["C"]
+		}
+	},
+	"1.20.2": {
+		"fabric": {
+			"C": ["chunky:1.3.146", "fabric-api:0.91.6+1.20.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.91.6+1.20.2"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.146", "fabric-api:0.91.6+1.20.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.91.6+1.20.2"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.3.146", "neoforge:20.2.93"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:6.0.2"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20.1": {
+		"fabric": {
+			"C": ["chunky:1.3.146", "fabric-api:0.92.13+1.20.1", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.92.13+1.20.1"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.146", "fabric-api:0.92.13+1.20.1", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.2-mc1.20", "fabric-api:0.92.13+1.20.1"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"neoforge": {
+			"C": ["chunky:1.3.146", "forge:47.1.106"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.20": {
+		"fabric": {
+			"C": ["chunky:1.3.146", "fabric-api:0.83.0+1.20", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.2-mc1.20.1", "fabric-api:0.83.0+1.20"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.146", "fabric-api:0.83.0+1.20", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.2-mc1.20", "fabric-api:0.83.0+1.20"],
+			"F": ["ferritecore:6.0.1"],
+			"I": ["immediatelyfast:1.5.6+1.20.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.19.4": {
+		"fabric": {
+			"C": ["chunky:1.3.74", "fabric-api:0.87.2+1.19.4", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.87.2+1.19.4"],
+			"F": ["ferritecore:5.2.0"],
+			"I": ["immediatelyfast:1.2.11+1.19.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.74", "fabric-api:0.87.2+1.19.4", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.12.3", "transition:1.0.29", "trender:1.0.18", "fabric-api:0.87.2+1.19.4"],
+			"F": ["ferritecore:5.2.0"],
+			"I": ["immediatelyfast:1.2.11+1.19.4"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.19.3": {
+		"fabric": {
+			"C": ["chunky:1.3.53", "fabric-api:0.76.1+1.19.3", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.7.3", "fabric-api:0.76.1+1.19.3"],
+			"F": ["ferritecore:5.1.0"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.53", "fabric-api:0.76.1+1.19.3", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.7.3", "fabric-api:0.76.1+1.19.3"],
+			"F": ["ferritecore:5.1.0"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.19.2": {
+		"fabric": {
+			"C": ["chunky:1.3.38", "fabric-api:0.77.0+1.19.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.1-mc1.19.2", "fabric-api:0.77.0+1.19.2"],
+			"F": ["ferritecore:5.0.3"],
+			"I": ["immediatelyfast:1.4.0+1.19.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.38", "fabric-api:0.77.0+1.19.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.1-mc1.19.2", "fabric-api:0.77.0+1.19.2"],
+			"F": ["ferritecore:5.0.3"],
+			"I": ["immediatelyfast:1.4.0+1.19.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.19.1": {
+		"fabric": {
+			"C": ["chunky:1.3.38", "fabric:0.58.5+1.19.1", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2-mc1.19", "fabric:0.58.5+1.19.1"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.4.0+1.19.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.38", "fabric:0.58.5+1.19.1", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2-mc1.19", "fabric:0.58.5+1.19.1"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.4.0+1.19.2"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.19": {
+		"fabric": {
+			"C": ["chunky:1.3.38", "fabric:0.58.0+1.19", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2-mc1.19", "fabric:0.58.0+1.19"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.3.38", "fabric:0.58.0+1.19", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2-mc1.19", "fabric:0.58.0+1.19"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.18.2": {
+		"fabric": {
+			"C": ["chunky:1.2.164", "fabric-api:0.77.0+1.18.2", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.1-mc1.18.2", "fabric-api:0.77.0+1.18.2"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.164", "fabric-api:0.77.0+1.18.2", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.6.1-mc1.18.2", "fabric-api:0.77.0+1.18.2"],
+			"F": ["ferritecore:4.2.1"],
+			"I": ["immediatelyfast:1.1.12"],
+			"client": ["E", "F", "I", "EF", "EI", "FI", "EFI", "C", "CE", "CF", "CI", "CEF", "CEI", "CFI", "CEFI"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.18.1": {
+		"fabric": {
+			"C": ["chunky:1.2.164", "fabric:0.46.6+1.18", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.1", "fabric:0.46.6+1.18"],
+			"F": ["ferritecore:4.1.2"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.164", "fabric:0.46.6+1.18", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.1", "fabric:0.46.6+1.18"],
+			"F": ["ferritecore:4.1.2"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.18": {
+		"fabric": {
+			"C": ["chunky:1.2.164", "fabric:0.44.0+1.18", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.1", "fabric:0.44.0+1.18"],
+			"F": ["ferritecore:4.0.0"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.164", "fabric:0.44.0+1.18", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.1", "fabric:0.44.0+1.18"],
+			"F": ["ferritecore:4.0.0"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.17.1": {
+		"fabric": {
+			"C": ["chunky:1.2.147", "fabric:0.46.1+1.17", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.0", "fabric:0.46.1+1.17"],
+			"F": ["ferritecore:3.0.3"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.147", "fabric:0.46.1+1.17", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.0", "fabric:0.46.1+1.17"],
+			"F": ["ferritecore:3.0.3"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.17": {
+		"fabric": {
+			"C": ["chunky:1.2.147", "fabric:0.36.0+1.17", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.0", "fabric:0.36.0+1.17"],
+			"F": ["ferritecore:3.0.1"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.147", "fabric:0.36.0+1.17", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.0", "fabric:0.36.0+1.17"],
+			"F": ["ferritecore:3.0.1"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.16.5": {
+		"fabric": {
+			"C": ["chunky:1.2.54", "fabric:0.42.0+1.16", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.42.0+1.16"],
+			"F": ["ferritecore:2.1.1"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.54", "fabric:0.42.0+1.16", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.42.0+1.16"],
+			"F": ["ferritecore:2.1.1"],
+			"client": ["E", "F", "EF", "C", "CE", "CF", "CEF"],
+			"server": ["F", "C", "CF"]
+		}
+	},
+	"1.16.4": {
+		"fabric": {
+			"C": ["chunky:1.2.54", "fabric:0.29.3+1.16", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.29.3+1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.54", "fabric:0.29.3+1.16", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.29.3+1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		}
+	},
+	"1.16.3": {
+		"fabric": {
+			"C": ["chunky:1.2.54", "fabric:0.25.0+build.415-1.16", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.25.0+build.415-1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.54", "fabric:0.25.0+build.415-1.16", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.25.0+build.415-1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		}
+	},
+	"1.16.2": {
+		"fabric": {
+			"C": ["chunky:1.2.54", "fabric:0.20.1+build.401-1.16", "fabricloader:0.20.1", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.20.1+build.401-1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		},
+		"quilt": {
+			"C": ["chunky:1.2.54", "fabric:0.20.1+build.401-1.16", "quilt_loader:0.30.2", "mixinextras:0.5.5"],
+			"E": ["entityculling:1.5.2", "fabric:0.20.1+build.401-1.16"],
+			"client": ["E", "C", "CE"],
+			"server": ["C"]
+		}
+	}
+}
