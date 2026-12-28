@@ -2,9 +2,13 @@
 
 ## Unreleased
 
-- On Fabric for Minecraft 26.4, reuse connector rotations during trial
-  chamber searches and reduce temporary allocations when loading
-  [structure templates](docs/configuration.md#structure-placement).
+- On Fabric for Minecraft 26.4, reuse connector rotations for village
+  streets, ancient city walls and trial chamber rooms. Speed up free space
+  updates during jigsaw placement and reduce temporary allocations when
+  loading [structure templates](docs/configuration.md#structure-placement).
+- On the same Fabric version, limit ocean monument water fills to writable
+  blocks. Skip cave searches where the biome cannot support the feature
+  and reduce allocations during [ore and geode placement](docs/configuration.md#feature-placement).
 
 ## 0.3.0
 

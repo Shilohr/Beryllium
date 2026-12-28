@@ -55,6 +55,7 @@ public final class BerylliumMixinPlugin implements IMixinConfigPlugin {
 				option("biomeLookup", true, standard),
 				option("aquiferRanking", true, standard)),
 			option("structureQueries", engine.volumes, generator),
+			option("featurePlacement", Platform.FABRIC && engine == GameEngine.UPSCALE, standard),
 			option("terrainBatches", engine.volumes, generator),
 			FeatureSelection.selectMixedPacking(lithium, mixed, serializer && ordinary == Decision.BERYLLIUM),
 			option("biomeEnumeration", true, standard),
@@ -97,6 +98,7 @@ public final class BerylliumMixinPlugin implements IMixinConfigPlugin {
 			Map.entry("perlinBands", terrain.perlinBands()), Map.entry("materialSequences", terrain.materialSequences()),
 			Map.entry("biomeLookup", terrain.biomeLookup()), Map.entry("aquiferRanking", terrain.aquiferRanking()),
 			Map.entry("structureQueries", features.structureQueries()),
+			Map.entry("featurePlacement", features.featurePlacement()),
 			Map.entry("terrainBatches", features.terrainBatches()))));
 		LOGGER.info("Chunk processing: {}", summary(Map.of(
 			"biomeEnumeration", features.biomeEnumeration(), "trackingDifference", features.trackingDifference(),
