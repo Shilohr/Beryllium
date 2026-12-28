@@ -6,8 +6,8 @@
 
 | Minecraft | Java | Optimizations in the standalone build |
 | --- | --- | --- |
-| 26.4 | 25 | Climate, palettes, tracking, claims, skylight, shutdown, biome grids and lookup, vertical searches, splines, Perlin noise, aquifer ranking, material rules, structure heights, terrain batches and (Fabric only) template loading and trial chambers |
-| 26.3 | 25 | All 22 options, including structure column snapshots, noise cells and incremental heightmaps |
+| 26.4 | 25 | Climate, palettes, tracking, claims, skylight, shutdown, biome grids and lookup, vertical searches, splines, Perlin noise, aquifer ranking, material rules, structure heights, terrain batches and (Fabric only) template loading, jigsaw searches, ocean monuments and feature placement |
+| 26.3 | 25 | 22 options, including structure column snapshots, noise cells and incremental heightmaps |
 | 26.1, 26.1.1, 26.1.2, 26.2 | 25 | Climate, biome lookup and enumeration, aquifer ranking, uniform and mixed packing, tracking, claims, skylight and shutdown |
 | 1.21.9–1.21.11 | 21 | Climate, biome lookup and enumeration, aquifer ranking, uniform and mixed packing, tracking and generation claims |
 | 1.21–1.21.8 | 21 | Climate, biome lookup and enumeration, aquifer ranking, uniform packing, tracking and generation claims |
@@ -47,10 +47,12 @@ has its own two values, `auto` and `strict`.
 ## Reading the startup log
 
 Search `logs/latest.log` for `Compatibility:` and `World generation:`.
-The totals count features available on that game version. The standalone
-defaults are 14/14 world generation and 4/4 chunk processing on 26.3, and
-13/13 and 3/3 on 26.4. From 1.18 through 26.2 the generation count is 6/6,
-or 5/6 with MixinExtras 0.3 or 0.4.
+The totals count features available for your game version and loader.
+On 26.3, the standalone defaults are 14/14 for world generation and 4/4
+for chunk processing. On 26.4, they are 13/13 and 3/3. The unreleased
+Fabric 26.4 build adds feature placement, bringing world generation to
+14/14. From 1.18 through 26.2 the generation count is 6/6, or 5/6 with
+MixinExtras 0.3 or 0.4.
 On 26.x, packing and shutdown have separate entries. Older builds count
 packing under chunk processing.
 Only a 26.x client reports skylight. The counts describe startup selection.
@@ -313,15 +315,47 @@ per supported heightmap and, on 26.3 only, 16 column snapshots. These
 values are discarded after each set.
 
 On Fabric 26.4 (unreleased), Beryllium also reserves space for blocks as
-it loads and sorts structure templates. For eight frequently tried trial
-chamber rooms, it remembers up to four connector rotations per loaded
-resource template. Each attempt still shuffles a fresh list. Hallway doors
+it loads and sorts structure templates. It remembers up to four connector
+rotations per loaded resource template for village streets (including
+abandoned villages), ancient city walls and eight trial chamber rooms.
+Each attempt still shuffles a fresh list. Only trial chamber hallway doors
 reject mismatched names before checking orientation. Minecraft checks the
 space for every possible fit. Replacing a template or its palette prevents
 reuse of the previous rotations. World overrides and templates with more
 than one palette use Minecraft's rotation loop.
 
+On the same Fabric version, after a jigsaw piece fits, Minecraft subtracts
+its box from the space available to later pieces. For larger grids,
+Beryllium copies consecutive free cells together, splitting them at the
+box edges. Minecraft still merges the coordinates and tests each later
+piece against the updated grid.
+
+Minecraft fills an ocean monument and its perimeter once per intersecting
+chunk. On Fabric 26.4, Beryllium clips these water boxes to the writable
+area before Minecraft visits the blocks. It keeps the original block order
+inside the area, including fluid checks and scheduled ticks.
+
 Use `-Dberyllium.structureQueries=off` to disable these optimizations.
+
+### Feature placement
+
+`-Dberyllium.featurePlacement=auto` (default, Fabric 26.4, unreleased)
+reduces temporary allocations when Minecraft repeatedly visits the same
+ore replacement rules or geode shell points. Each placement has its own
+iterator. Custom ore lists keep their own iteration behavior.
+
+Minecraft chooses features from a 3×3 chunk neighborhood. A cave biome
+can occur only in a neighboring chunk or below the reach of a search.
+For supported ore, lush cave, snow layer and ice crystal placements,
+Beryllium checks the biome palettes of all reachable sections in the
+center chunk. It skips work only when none can support the feature.
+Scattered positions outside that chunk keep the full search.
+
+The feature order, seeds and position draws stay the same. Minecraft
+still runs the biome check for every possible placement. Other modifier
+sequences and custom generators use the ordinary placement loop.
+
+Use `-Dberyllium.featurePlacement=off` to disable these optimizations.
 
 ### Base terrain batches
 

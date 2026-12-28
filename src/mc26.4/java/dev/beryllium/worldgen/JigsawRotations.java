@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.Rotation;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.JigsawBlockInfo;
 
-/** The eight heavily weighted rooms can be offered hundreds of times at one doorway. */
-public final class ChamberRotations {
+/** Reuse connector transforms when the same template is offered repeatedly during a jigsaw search. */
+public final class JigsawRotations {
 	public interface Owner {
 		void beryllium$enableRotations();
 	}
@@ -25,11 +25,27 @@ public final class ChamberRotations {
 
 	public static boolean eligible(Identifier id) {
 		if (!id.getNamespace().equals("minecraft")) return false;
-		return switch (id.getPath()) {
+		String path = id.getPath();
+		return switch (path) {
 			case "trial_chambers/chamber/assembly", "trial_chambers/chamber/eruption",
 				"trial_chambers/chamber/pedestal", "trial_chambers/chamber/slanted",
 				"trial_chambers/chamber/chamber_1", "trial_chambers/chamber/chamber_2",
 				"trial_chambers/chamber/chamber_4", "trial_chambers/chamber/chamber_8" -> true;
+			default -> streetOrWall(path);
+		};
+	}
+
+	// Called once at resource load. Restrict reuse to the immediate template directories.
+	private static boolean streetOrWall(String path) {
+		int slash = path.lastIndexOf('/');
+		if (slash < 0) return false;
+		return switch (path.substring(0, slash)) {
+			case "village/desert/streets", "village/desert/zombie/streets",
+				"village/plains/streets", "village/plains/zombie/streets",
+				"village/savanna/streets", "village/savanna/zombie/streets",
+				"village/snowy/streets", "village/snowy/zombie/streets",
+				"village/taiga/streets", "village/taiga/zombie/streets",
+				"ancient_city/walls", "ancient_city/city_center/walls" -> true;
 			default -> false;
 		};
 	}

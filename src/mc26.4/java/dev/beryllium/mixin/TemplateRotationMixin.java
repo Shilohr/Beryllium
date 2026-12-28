@@ -3,7 +3,7 @@ package dev.beryllium.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import dev.beryllium.compat.OptionalSite;
-import dev.beryllium.worldgen.ChamberRotations;
+import dev.beryllium.worldgen.JigsawRotations;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.Mirror;
@@ -20,13 +20,13 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(value = StructureTemplate.class, priority = OptionalSite.FAST_PATH)
-public abstract class ChamberTemplateMixin implements ChamberRotations.Owner {
+public abstract class TemplateRotationMixin implements JigsawRotations.Owner {
 	@Shadow @Final private List<StructureTemplate.Palette> palettes;
-	@Unique private ChamberRotations beryllium$rotations;
+	@Unique private JigsawRotations beryllium$rotations;
 
 	@Override
 	public void beryllium$enableRotations() {
-		if (palettes.size() == 1) beryllium$rotations = new ChamberRotations();
+		if (palettes.size() == 1) beryllium$rotations = new JigsawRotations();
 	}
 
 	@Unique

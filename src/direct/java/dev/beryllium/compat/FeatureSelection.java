@@ -3,8 +3,9 @@ package dev.beryllium.compat;
 /** Immutable 26.x startup decisions. Mixin classes must not be loaded during selection. */
 record FeatureSelection(Decision packing, Decision shutdown, Decision biomeBuffers, Decision climateKeys,
 		Decision densityReuse, Decision splineInputs, Terrain terrain, Decision structureQueries,
-		Decision terrainBatches, Decision mixedPacking, Decision biomeEnumeration, Decision trackingDifference,
-		Decision fillHeightmaps, Decision generationClaims, Decision clientSkyLight, ClimateIndex climateIndex) {
+		Decision featurePlacement, Decision terrainBatches, Decision mixedPacking, Decision biomeEnumeration,
+		Decision trackingDifference, Decision fillHeightmaps, Decision generationClaims, Decision clientSkyLight,
+		ClimateIndex climateIndex) {
 	record Terrain(Decision noiseCells, Decision perlinBands, Decision materialSequences,
 			Decision biomeLookup, Decision aquiferRanking) {}
 
@@ -87,10 +88,16 @@ record FeatureSelection(Decision packing, Decision shutdown, Decision biomeBuffe
 				structureQueries == Decision.BERYLLIUM || fillHeightmaps == Decision.BERYLLIUM;
 			case "dev.beryllium.mixin.StructureSetMixin",
 				"dev.beryllium.mixin.StructureQueryMixin" -> structureQueries == Decision.BERYLLIUM;
-			case "dev.beryllium.mixin.ChamberTemplateMixin",
-				"dev.beryllium.mixin.ChamberSourceMixin",
-				"dev.beryllium.mixin.ChamberPlacementMixin",
+			case "dev.beryllium.mixin.ChamberPlacementMixin",
+				"dev.beryllium.mixin.JigsawRowsMixin",
+				"dev.beryllium.mixin.JigsawSpaceMixin",
+				"dev.beryllium.mixin.MonumentWaterMixin",
+				"dev.beryllium.mixin.TemplateRotationMixin",
+				"dev.beryllium.mixin.TemplateSourceMixin",
 				"dev.beryllium.mixin.TemplatePaletteMixin" -> Platform.FABRIC && structureQueries == Decision.BERYLLIUM;
+			case "dev.beryllium.mixin.FeaturePlacementMixin",
+				"dev.beryllium.mixin.GeodePointsMixin",
+				"dev.beryllium.mixin.OreTargetsMixin" -> featurePlacement == Decision.BERYLLIUM;
 			case "dev.beryllium.mixin.SplineSamplerMixin",
 				"dev.beryllium.mixin.SplinePointMixin",
 				"dev.beryllium.mixin.SplineBufferMixin" -> splineInputs == Decision.BERYLLIUM;

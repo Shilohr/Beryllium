@@ -56,7 +56,11 @@ game and loader, so its filename listed just the mod version. Replace
   up common [material rules](docs/configuration.md#material-rules).
 - **Fabric 26.4 (unreleased):** Reduces allocations when
   [loading structure templates](docs/configuration.md#structure-placement)
-  and reuses connector rotations when searching for rooms in trial chambers.
+  and reuses connector rotations for village streets, ancient city walls
+  and trial chamber rooms. Speeds up the free space update after each
+  piece fits and clips ocean monument water fills to the current chunk.
+  [Feature placement](docs/configuration.md#feature-placement) skips
+  unreachable cave searches and cuts allocations for ores and geodes.
 
 The effect depends on the world, hardware and other mods. These changes
 do not guarantee a particular FPS or generation speed.
