@@ -54,6 +54,9 @@ game and loader, so its filename listed just the mod version. Replace
   and 26.4, reuses terrain and biome buffers, exact structure heights and
   [Perlin noise calculations](docs/configuration.md#perlin-noise), and speeds
   up common [material rules](docs/configuration.md#material-rules).
+- **Fabric 26.4 (unreleased):** Reduces allocations when
+  [loading structure templates](docs/configuration.md#structure-placement)
+  and reuses connector rotations when searching for rooms in trial chambers.
 
 The effect depends on the world, hardware and other mods. These changes
 do not guarantee a particular FPS or generation speed.

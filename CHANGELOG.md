@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- On Fabric for Minecraft 26.4, reuse connector rotations during trial
+  chamber searches and reduce temporary allocations when loading
+  [structure templates](docs/configuration.md#structure-placement).
+
 ## 0.3.0
 
 - Backport [biome lookup](docs/configuration.md#biome-lookup) and

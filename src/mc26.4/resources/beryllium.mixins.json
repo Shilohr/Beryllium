@@ -11,6 +11,9 @@
 		"BiomeEnumerationMixin",
 		"BiomeFillMixin",
 		"BiomeSearchMixin",
+		"ChamberPlacementMixin",
+		"ChamberSourceMixin",
+		"ChamberTemplateMixin",
 		"ChunkHeightAccessor",
 		"ClimateBoundsMixin",
 		"ClimateLayoutMixin",
@@ -32,6 +35,7 @@
 		"StrategyAccessor",
 		"StructureQueryMixin",
 		"StructureSetMixin",
+		"TemplatePaletteMixin",
 		"TerrainSamplerMixin",
 		"TrackingDifferenceMixin"
 	],
