@@ -6,7 +6,7 @@
 
 | Minecraft | Java | Optimizations in the standalone build |
 | --- | --- | --- |
-| 26.4 | 25 | Climate, palettes, tracking, claims, skylight, shutdown, biome grids and lookup, vertical searches, splines, Perlin noise, aquifer ranking, material rules, structure heights and terrain batches |
+| 26.4 | 25 | Climate, palettes, tracking, claims, skylight, shutdown, biome grids and lookup, vertical searches, splines, Perlin noise, aquifer ranking, material rules, structure heights, terrain batches and (Fabric only) template loading and trial chambers |
 | 26.3 | 25 | All 22 options, including structure column snapshots, noise cells and incremental heightmaps |
 | 26.1, 26.1.1, 26.1.2, 26.2 | 25 | Climate, biome lookup and enumeration, aquifer ranking, uniform and mixed packing, tracking, claims, skylight and shutdown |
 | 1.21.9–1.21.11 | 21 | Climate, biome lookup and enumeration, aquifer ranking, uniform and mixed packing, tracking and generation claims |
@@ -307,10 +307,21 @@ and column snapshots while Minecraft tries weighted jigsaw or ruined-portal
 candidates in one structure set. Each caller gets its own mutable column.
 Biome checks, placement order and random draws still run normally.
 
-Only standard Overworld generation with the matching server level and noise
-state qualifies. Each set holds up to 512 heights per supported heightmap
-and, on 26.3 only, 16 column snapshots. Nothing is saved between sets.
-Use `-Dberyllium.structureQueries=off` to disable this optimization.
+Height and column reuse requires standard Overworld generation with the
+matching server level and noise state. Each set holds up to 512 heights
+per supported heightmap and, on 26.3 only, 16 column snapshots. These
+values are discarded after each set.
+
+On Fabric 26.4 (unreleased), Beryllium also reserves space for blocks as
+it loads and sorts structure templates. For eight frequently tried trial
+chamber rooms, it remembers up to four connector rotations per loaded
+resource template. Each attempt still shuffles a fresh list. Hallway doors
+reject mismatched names before checking orientation. Minecraft checks the
+space for every possible fit. Replacing a template or its palette prevents
+reuse of the previous rotations. World overrides and templates with more
+than one palette use Minecraft's rotation loop.
+
+Use `-Dberyllium.structureQueries=off` to disable these optimizations.
 
 ### Base terrain batches
 

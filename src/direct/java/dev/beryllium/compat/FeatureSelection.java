@@ -87,6 +87,10 @@ record FeatureSelection(Decision packing, Decision shutdown, Decision biomeBuffe
 				structureQueries == Decision.BERYLLIUM || fillHeightmaps == Decision.BERYLLIUM;
 			case "dev.beryllium.mixin.StructureSetMixin",
 				"dev.beryllium.mixin.StructureQueryMixin" -> structureQueries == Decision.BERYLLIUM;
+			case "dev.beryllium.mixin.ChamberTemplateMixin",
+				"dev.beryllium.mixin.ChamberSourceMixin",
+				"dev.beryllium.mixin.ChamberPlacementMixin",
+				"dev.beryllium.mixin.TemplatePaletteMixin" -> Platform.FABRIC && structureQueries == Decision.BERYLLIUM;
 			case "dev.beryllium.mixin.SplineSamplerMixin",
 				"dev.beryllium.mixin.SplinePointMixin",
 				"dev.beryllium.mixin.SplineBufferMixin" -> splineInputs == Decision.BERYLLIUM;
